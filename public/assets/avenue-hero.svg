@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+<defs><linearGradient id="body" x2="0.8" y2="1"><stop stop-color="#c1c8cc"/><stop offset=".35" stop-color="#5a656e"/><stop offset=".7" stop-color="#27323c"/><stop offset="1" stop-color="#12181e"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#8496a3"/><stop offset="1" stop-color="#14212b"/></linearGradient><radialGradient id="ground"><stop stop-color="#b35b43" stop-opacity=".5"/><stop offset="1" stop-color="#14191e" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="460" cy="410" rx="440" ry="104" fill="url(#ground)"/>
+<g fill="none" stroke="#64717d" opacity=".25"><path d="M40 405 320 95 560 95 840 405M180 405 380 155 510 155 710 405M0 420H900"/><path d="M660 30 900 220M0 300 210 30"/></g>
+<ellipse cx="460" cy="385" rx="350" ry="35" fill="#080b0f" opacity=".8"/>
+<path d="M112 309Q140 266 243 251L326 176Q349 154 415 153L537 153Q587 157 660 244L758 272Q806 291 815 334L806 368H108Q91 343 112 309Z" fill="url(#body)" stroke="#b8bfc2" stroke-width="2"/>
+<path d="M260 249 340 181Q358 170 412 170H531Q573 174 640 248Z" fill="url(#glass)" stroke="#b2b9bc" stroke-width="2"/>
+<path d="M448 170 458 249" stroke="#26313a" stroke-width="9"/>
+<path d="M118 314Q230 291 333 280H681L799 311M147 349H779" fill="none" stroke="#d3dade" opacity=".55" stroke-width="3"/>
+<path d="M692 276 785 298 796 315 713 303Z" fill="#f3f4ec"/><path d="M112 307 169 288 181 304 120 321Z" fill="#e45d3e"/>
+<path d="M774 326 812 329 807 350 756 350Z" fill="#0b1014"/>
+<g fill="#11161b" stroke="#727f88" stroke-width="4"><circle cx="242" cy="354" r="52"/><circle cx="680" cy="354" r="52"/></g><g fill="#29343e" stroke="#a9b5bf" stroke-width="3"><circle cx="242" cy="354" r="34"/><circle cx="680" cy="354" r="34"/></g>
+<g stroke="#a9b5bf" stroke-width="5"><path d="M242 326V382M214 354H270M222 334 262 374M262 334 222 374M680 326V382M652 354H708M660 334 700 374M700 334 660 374"/></g><g fill="#d55b38"><circle cx="242" cy="354" r="7"/><circle cx="680" cy="354" r="7"/></g>
+</svg>

@@ -1,0 +1,12 @@
+services:
+  translator:
+    image: libretranslate/libretranslate:latest
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      LT_LOAD_ONLY: en,lv,ru,et,lt,de,pl,uk,fr,es,fi,sv
+    volumes:
+      - translation-models:/home/libretranslate/.local/share
+    restart: unless-stopped
+volumes:
+  translation-models:

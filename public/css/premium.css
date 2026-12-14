@@ -1,0 +1,285 @@
+:root {
+  color-scheme: light;
+  --ink: #1b242c;
+  --muted: #64717d;
+  --line: #dce1e4;
+  --surface: #fff;
+  --canvas: #f5f6f7;
+  --blue: #204c68;
+  --accent: #244b64;
+  --on-accent: #fff;
+  --field: #f8fafb;
+
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #f0f1f3;
+  --muted: #a4acb5;
+  --line: #363d45;
+  --surface: #20262c;
+  --canvas: #15191e;
+  --blue: #b7cde0;
+  --accent: #c3ad89;
+  --on-accent: #17191c;
+  --field: #181e24;
+
+}
+
+body {
+  background:var(--canvas);
+  color:var(--ink);
+
+}
+
+header, footer {
+  background:var(--surface);
+  color:var(--ink);
+
+}
+
+header {
+  min-height:82px;
+  padding:15px 5%;
+  gap:20px;
+
+}
+
+.logo {
+  letter-spacing:.18em;
+  font-weight:800;
+
+}
+
+.logo small, nav a, footer p {
+   color:var(--muted);
+}
+
+nav a:hover, nav a[aria-current=page] {
+  color:var(--ink);
+  border-color:var(--accent);
+
+}
+
+footer .logo {
+   color:var(--ink);
+}
+
+button, .button {
+  border-radius:8px;
+  background:var(--accent);
+  color:var(--on-accent);
+
+}
+
+button:hover,.button:hover {
+  background:var(--accent);
+  filter:brightness(1.13);
+
+}
+
+.theme-toggle {
+  font-size:22px;
+  padding:5px 15px;
+  min-height:42px;
+
+}
+
+.hero {
+  color:#fff;
+  min-height: min(690px,76svh);
+  background-image:linear-gradient(90deg,#0b1119f0,#0b1119a0 44%,#0b111922),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=90');
+
+}
+
+.hero:after {
+  background:linear-gradient(0deg,#10131855,transparent 35%);
+
+}
+
+.hero h1 {
+  font-weight:700;
+  font-size:clamp(44px,5.6vw,82px);
+
+}
+
+.hero .button {
+  background:#eee3cf;
+  color:#141b23;
+
+}
+
+.wrap {
+   max-width:1420px;
+}
+
+.search,.market-filters,.car,.panel,.market-card,.support-panel {
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:16px;
+
+}
+
+.search,.detail>.panel {
+   box-shadow:0 12px 40px #0000000c;
+}
+
+.car:hover,.market-card:hover {
+  box-shadow:0 16px 38px #00000018;
+  border-color:var(--blue);
+
+}
+
+.car img,.market-photo,.detail>div:first-child>img:first-child {
+   background:var(--field);
+}
+
+.car small,.car-bottom span:last-child,.heading>a,.detail>.panel>small,th,#market-count,.market-card>div:last-child {
+   color:var(--blue);
+}
+
+.spec,.car-bottom,.benefits p,.detail>div:first-child>p,.market-card p,.market-intro p,.market-spec,.photo-credit,label,.filter-note {
+   color:var(--muted);
+}
+
+.market-spec b,.market-card .price,.range-grid output {
+   color:var(--ink);
+}
+
+input,select,textarea {
+  color:var(--ink);
+  background:var(--field);
+  border:1px solid var(--line);
+  border-radius:8px;
+  color-scheme:inherit;
+
+}
+
+input::placeholder,textarea::placeholder {
+   color:var(--muted);
+}
+
+.tabs button,.filter-top button {
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+
+}
+
+.tabs button:hover {
+   background:var(--field);
+}
+
+.notice,.support-message {
+  background:var(--field);
+  color:var(--ink);
+  border-color:var(--blue);
+
+}
+
+.support-message.staff {
+   background:var(--line);
+}
+
+#message,#saved {
+   color:var(--blue);
+}
+
+#error,.error {
+   color:#b84242;
+}
+
+.promo {
+  border-radius:18px;
+  background:#202d38;
+  color:#fff;
+
+}
+
+.promo p {
+   color:#d5dde3;
+}
+
+.promo .button {
+  background:#eee3cf;
+  color:#17212a;
+
+}
+
+.catalog-filter {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  align-items:end;
+
+}
+
+.catalog-filter label {
+   display:grid;
+}
+
+.catalog-filter button {
+   width:100%;
+}
+
+.card-actions {
+  display:flex;
+  gap:8px;
+  padding:0 18px 18px;
+
+}
+
+.card-actions button {
+  min-height:38px;
+  padding:8px 12px;
+
+}
+
+@media(max-width:720px) {
+   header {
+     flex-wrap:wrap;
+  }
+   nav {
+     order:3;
+     overflow:auto;
+     justify-content:flex-start;
+  }
+   .hero {
+    min-height:540px;
+  }
+   .hero h1 {
+    font-size:clamp(38px,9vw,58px);
+  }
+}
+
+.language-picker {
+  width:auto;
+  margin:0;
+  min-height:42px;
+  padding:8px;
+
+}
+
+[hidden] {
+   display:none !important;
+}
+
+.staff-title,.order {
+   color:var(--ink);
+}
+
+.compare-panel {
+   margin-top:42px;
+}
+
+.compare-options {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:16px;
+
+}
+
+.compare-panel table th {
+   color:var(--ink);
+}
+
