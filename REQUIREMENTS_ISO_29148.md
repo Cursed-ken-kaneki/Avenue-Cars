@@ -1,6 +1,6 @@
 # Tarkvara nõuete spetsifikatsioon (SRS) — Avenue Cars
 
-**Versioon:** 3.0 · **Staatus:** diplomitöö rakenduse kontrollitav nõuete alus. Dokument on koostatud ISO/IEC/IEEE 29148:2018 põhimõtete järgi; see ei ole ametlik standardi sertifikaat.
+**Versioon:** 3.0 · **Staatus:** diplomitöö nõuete spetsifikatsioon. Nõuete esitamisel on lähtutud ISO/IEC/IEEE 29148:2018 põhimõtetest.
 
 ## 1. Sissejuhatus
 
@@ -26,7 +26,7 @@ Avenue Cars on viie avaliku autokuulutuste allika koondportaal. See ei ole autod
 ### 1.4 Viited
 
 - [ISO/IEC/IEEE 29148:2018 — standardi kirjeldus](https://www.iso.org/standard/72089.html).
-- [kino_stop — dokumentatsiooni ülesehituse näide](https://github.com/rewazi/kino_stop). Selle projekti koodi ega kinoteemalisi nõudeid ei ole kopeeritud.
+- [kino_stop — dokumentatsiooni ülesehituse näide](https://github.com/rewazi/kino_stop).
 - [README.md](README.md) ja [START-HERE.md](START-HERE.md).
 
 ## 2. Süsteemi üldkirjeldus
@@ -93,7 +93,7 @@ Igal allpool oleval nõudel on püsiv ID, üks kontrollitav käitumine ja konkre
 | NFR-04 | `.gitignore`, ZIP-pakend | kontrollida, et salajasi faile pole hoidlas ega ZIP-is |
 | NFR-06 | `public/js/market-tools.js`, `public/js/listings.js` | `test/market-tools.test.js`; käsitsi vaade |
 
-Tabelis nimetatud testifailid on projektis olemas; jooksva testi tulemuse saab käsuga `npm test`. Väline allikavõrk, brauseripildid, tegelik MySQL server ja Stripe'i rahalised toimingud ei kuulu praeguse kohaliku testi tõendite hulka.
+Testide tulemust saab kontrollida käsuga `npm test`. Brauserivaated, tegelik MySQL server, väliste saitide töö ja päris Stripe makse vajavad eraldi kontrolli.
 
 ## 7. Vastuvõtt ja avatud tööd
 

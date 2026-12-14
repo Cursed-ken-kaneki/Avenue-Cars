@@ -563,6 +563,15 @@ export async function listingDetail(app, api, id) {
     </dialog>
     </div>`;
   bindLoans(app);
+  const demoErrors = demoET ? {
+    already_sold: 'Auto on juba märgitud müüduks.',
+    invalid_listing: 'Kuulutuse ID on vigane.',
+    listing_unavailable: 'Kuulutus pole enam saadaval.'
+  } : {
+    already_sold: 'Автомобиль уже отмечен как проданный.',
+    invalid_listing: 'Неверный ID объявления.',
+    listing_unavailable: 'Объявление недоступно.'
+  };
   app.querySelector('#demo-checkout')?.addEventListener('click',async event=>{
     const confirmed=confirm(demoET?
       'Kinnitada testmakse? Kuulutus eemaldatakse Avenue Carsi kataloogist ja projekti kausta kirjutatakse tekstikviitung. Päris makset ei toimu.':
@@ -574,7 +583,7 @@ export async function listingDetail(app, api, id) {
       const response=await fetch('/api/demo/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({listingId:c.id})});
       if(response.status===401){location.href='/account';return;}
       const data=await response.json();
-      if(!response.ok)throw Error(data.error||'Ошибка подтверждения');
+      if(!response.ok)throw Error(demoErrors[data.code] || (demoET ? 'Kinnitamine ebaõnnestus.' : 'Ошибка подтверждения.'));
       window.avenueDemoCheckoutDone=c.id;
       app.innerHTML=`<section class="showroom listing-panel"><p class="sr-eyebrow">AVENUE / DEMO</p><h1>${demoET?'Testmakse kinnitatud':'Тестовая оплата подтверждена'}</h1>
         <p>${esc(data.vehicle)} · ${esc(money(data.amountEur))}</p>
