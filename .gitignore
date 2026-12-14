@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+data/*.tmp
+coverage/
+data/accounts.json
+
+data/avenue.sqlite*
+data/demo-payments/
