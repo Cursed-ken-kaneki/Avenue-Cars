@@ -62,6 +62,8 @@ npm test
 
 Testid kontrollivad importi, normaliseerimist, varustust, tõlget, kontot, hinnalugu, Stripe webhook'i testmudelit ja õppemakse kviitungit, peitmist ning säilimist pärast taaskäivitamist. Testide arv on näha käsu lõpus; brauseri visuaalkontroll Windowsis tuleb teha eraldi. Päris Stripe makset, MySQL serverit ja väliste saitide tulevast saadavust ei kinnita kohalikud testid.
 
+GitHub Actions käivitab `npm ci` ja `npm test` Ubuntu ning Windowsi keskkonnas iga PR-i puhul. Tulemused on nähtavad hoidla **Actions** vaates; rohelise käivituse olemasolu tuleb kontrollida enne kaitsmist.
+
 ## Seadistamine ja piirangud
 
 Näidis [`.env.example`](.env.example) sisaldab valikulisi muutujaid. `.env`, `data/avenue.sqlite*` ja `data/demo-payments/` on Gitist välja jäetud. Näidiskonto ega salajast administraatoriparooli pole. MySQLi puhul loo kasutaja ja baas, määra `MYSQL_URL` ning kasuta vana SQLite andmete teisaldamiseks `npm run db:migrate:mysql`. Õpperežiim valib alati SQLite'i. JSON-vahemälud hoiavad viimati nähtud kuulutusi ja hinnavaatlust, neid ei tule versiooniuuendusel kustutada.
