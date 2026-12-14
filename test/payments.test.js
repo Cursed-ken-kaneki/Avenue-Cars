@@ -23,7 +23,7 @@ test('Checkout grants the report only after a signed paid webhook and only to it
   const stripe=new Stripe('sk_test_unused');
   stripe.checkout.sessions.create=async()=>({id:sessionId,url:'https://checkout.stripe.com/test'});
   const listingId='a'.repeat(24);
-  registerPayments(app,{stripeClient:stripe,findListing:async id=>id===listingId?{
+  const paymentRoutes=registerPayments(app,{stripeClient:stripe,findListing:async id=>id===listingId?{
     id,brand:'Audi',model:'A4',price:12000,year:2020,priceHistory:[{date:'2026-01-01',price:12000}]
   }:null});
   const server=app.listen(0,'127.0.0.1');await once(server,'listening');
@@ -43,7 +43,9 @@ test('Checkout grants the report only after a signed paid webhook and only to it
     assert.equal((await report.json()).report.brand,'Audi');
     assert.equal((await fetch(base+'/report/'+sessionId,{headers:{'x-user':'other'}})).status,404);
   }finally{
-    server.close();await rm(dir,{recursive:true,force:true});
+    await new Promise(resolve=>server.close(resolve));
+    paymentRoutes.close();
+    await rm(dir,{recursive:true,force:true});
     for(const key of Object.keys(process.env))if(!(key in previous))delete process.env[key];
     Object.assign(process.env,previous);
   }

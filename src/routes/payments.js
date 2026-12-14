@@ -15,7 +15,8 @@ function paymentStore(mysqlPool) {
         [row.id, row.userId, row.listingId, row.kind, row.status, row.amount, JSON.stringify(row.snapshot)]); },
       paid: async id => { await pool.execute("UPDATE payments SET status='paid' WHERE id=? AND status='pending'", [id]); },
       get: async (id, userId) => { const [rows] = await pool.execute('SELECT * FROM payments WHERE id=? AND user_id=?', [id,userId]); return rows[0] || null; },
-      list: async userId => { const [rows] = await pool.execute('SELECT id,listing_id,kind,status,amount_cents,created_at FROM payments WHERE user_id=? ORDER BY created_at DESC LIMIT 50',[userId]); return rows; }
+      list: async userId => { const [rows] = await pool.execute('SELECT id,listing_id,kind,status,amount_cents,created_at FROM payments WHERE user_id=? ORDER BY created_at DESC LIMIT 50',[userId]); return rows; },
+      close: () => {}
     };
   }
   const db = new DatabaseSync(sqlitePath());
@@ -29,7 +30,8 @@ function paymentStore(mysqlPool) {
       .run(row.id,row.userId,row.listingId,row.kind,row.status,row.amount,JSON.stringify(row.snapshot)),
     paid: async id => db.prepare("UPDATE payments SET status='paid' WHERE id=? AND status='pending'").run(id),
     get: async (id,userId) => db.prepare('SELECT * FROM payments WHERE id=? AND user_id=?').get(id,userId),
-    list: async userId => db.prepare('SELECT id,listing_id,kind,status,amount_cents,created_at FROM payments WHERE user_id=? ORDER BY created_at DESC LIMIT 50').all(userId)
+    list: async userId => db.prepare('SELECT id,listing_id,kind,status,amount_cents,created_at FROM payments WHERE user_id=? ORDER BY created_at DESC LIMIT 50').all(userId),
+    close: () => db.close()
   };
 }
 
@@ -95,4 +97,5 @@ export function registerPayments(app, {findListing, stripeClient, mysqlPool} = {
     res.set('Cache-Control','private, no-store');
     res.json({report:snapshot,createdAt:row.created_at,amountCents:row.amount_cents});
   });
+  return {close:store.close};
 }
