@@ -44,7 +44,7 @@
 
 ## Tarkvaranõuded ja jälgitavus
 
-[REQUIREMENTS_ISO_29148.md](REQUIREMENTS_ISO_29148.md) kirjeldab eesmärki, piire, huvirühmi, funktsionaalseid ja kvaliteedinõudeid, vastuvõtukriteeriume ning jälgitavust koodi ja testideni. Struktuur järgib **ISO/IEC/IEEE 29148:2018 põhimõtteid** ning [kino_stop README](https://github.com/rewazi/kino_stop) õppematerjali ülesehitust. See ei ole ametlik standardivastavuse sertifikaat ega väide mõõtmata testikatte kohta.
+[REQUIREMENTS_ISO_29148.md](REQUIREMENTS_ISO_29148.md) sisaldab projekti ulatust, funktsionaalseid ja kvaliteedinõudeid, vastuvõtukriteeriume ning viiteid koodile ja testidele. Nõuete sõnastamisel on lähtutud ISO/IEC/IEEE 29148:2018 põhimõtetest.
 
 | Nõue | Rakendus | Kontroll |
 | --- | --- | --- |
@@ -60,9 +60,9 @@
 npm test
 ```
 
-Testid kontrollivad importi, normaliseerimist, varustust, tõlget, kontot, hinnalugu, Stripe webhook'i testmudelit ja õppemakse kviitungit, peitmist ning säilimist pärast taaskäivitamist. Testide arv on näha käsu lõpus; brauseri visuaalkontroll Windowsis tuleb teha eraldi. Päris Stripe makset, MySQL serverit ja väliste saitide tulevast saadavust ei kinnita kohalikud testid.
+Testid kontrollivad importi, normaliseerimist, varustust, tõlget, kontot, hinnalugu ja õppemakse teekonda. Stripe'i webhook'i test kasutab testandmeid. Brauseri vaateid, päris Stripe makset, MySQL serverit ja väliste saitide kättesaadavust need testid ei kinnita.
 
-GitHub Actions käivitab `npm ci` ja `npm test` Ubuntu ning Windowsi keskkonnas iga PR-i puhul. Tulemused on nähtavad hoidla **Actions** vaates; rohelise käivituse olemasolu tuleb kontrollida enne kaitsmist.
+GitHub Actions käivitab `npm ci` ja `npm test` Ubuntu ning Windowsi keskkonnas. Tulemused on hoidla **Actions** vaates.
 
 ## Seadistamine ja piirangud
 

@@ -36,13 +36,16 @@ test('Demo checkout writes one receipt, hides the listing and remains sold after
       body:JSON.stringify({listingId:id})});
     const paid=await buy();assert.equal(paid.status,201);
     const confirmation=await paid.json();assert.equal(confirmation.amountEur,12000);
-    assert.equal((await buy()).status,409);
+    const duplicate=await buy();
+    assert.equal(duplicate.status,409);
+    assert.equal((await duplicate.json()).code,'already_sold');
     assert.equal((await (await fetch(base+'/api/listings')).json()).items.length,0);
     assert.equal((await fetch(base+'/api/listings/'+id)).status,404);
     const files=await readdir(receipts);assert.deepEqual(files,[`${id}.txt`]);
     const text=await readFile(join(receipts,files[0]),'utf8');
     assert.match(text,/Audi A4/);assert.match(text,/12000 EUR/);
     assert.match(text,/Деньги не списывались/);
+    assert.match(text,/Raha ei liikunud/);
     await stop(child);child=null;
     child=await start();
     assert.equal((await (await fetch(base+'/api/listings')).json()).items.length,0);
